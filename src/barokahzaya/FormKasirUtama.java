@@ -14,10 +14,6 @@ public class FormKasirUtama extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormKasirUtama.class.getName());
 
-    /**
-     * Creates new form FormKasirUtama
-     */
-    
     private ArrayList<Barang> daftarBarang = new ArrayList<>();
     private ArrayList<ItemKeranjang> keranjang = new ArrayList<>();
     private DefaultTableModel tableModel;
@@ -30,17 +26,8 @@ public class FormKasirUtama extends javax.swing.JFrame {
         muatDataBarangAwal();
     }
     
-    // 1. Memuat data sembako awal & tampilkan ke JTable
+    //Memuat data sembako awal & tampilkan ke JTable
     private void muatDataBarangAwal() {
-        if (!muatDataBarangDariFile()) {
-        daftarBarang.add(new Barang("B01", "Beras Ramos 5kg", 65000, 72000, 20));
-        daftarBarang.add(new Barang("M02", "Minyak Goreng 1L", 15500, 18000, 15));
-        daftarBarang.add(new Barang("G03", "Gula Pasir 1kg", 15000, 17500, 12));
-        daftarBarang.add(new Barang("T04", "Telur Ayam 1kg", 25000, 28000, 5));
-        daftarBarang.add(new Barang("I05", "Mi Instan Goreng", 2700, 3500, 40));
-        daftarBarang.add(new Barang("K06", "Kopi Kapal Api 165g", 13000, 15500, 8));
-        simpanDataBarangKeFile();
-    }
         String[] kolom = {"Kode", "Nama Barang", "Stok", "Harga Jual"};
         tableModel = new DefaultTableModel(kolom, 0) {
             @Override
@@ -52,7 +39,7 @@ public class FormKasirUtama extends javax.swing.JFrame {
         filterTabelBarang("");
     }
 
-    // 2. Filter JTable dengan perulangan & percabangan
+    //Filter JTable dengan perulangan & percabangan
     private void filterTabelBarang(String kataKunci) {
         tableModel.setRowCount(0);
         String key = kataKunci.toLowerCase().trim();
@@ -71,7 +58,7 @@ public class FormKasirUtama extends javax.swing.JFrame {
         }
     }
 
-    // 3. Isi form input otomatis saat baris tabel diklik
+    //Isi form input otomatis saat baris tabel diklik
     private void pilihBarangDariTabel() {
         int baris = tblBarang.getSelectedRow();
         if (baris != -1) {
@@ -88,7 +75,7 @@ public class FormKasirUtama extends javax.swing.JFrame {
         }
     }
 
-    // 4a. Validasi Input Transaksi
+    //Validasi Input Transaksi
     private boolean validasiInputTransaksi() {
         if (kodeTerpilih.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pilih barang dari tabel terlebih dahulu!", "Peringatan", JOptionPane.WARNING_MESSAGE);
@@ -117,7 +104,7 @@ public class FormKasirUtama extends javax.swing.JFrame {
         return true;
     }
 
-    // 4b. Validasi Input Tambah Stok
+    //Validasi Input Tambah Stok
     private boolean validasiInputStok() {
         if (kodeTerpilih.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Pilih barang yang akan ditambah stoknya!", "Peringatan", JOptionPane.WARNING_MESSAGE);
@@ -141,12 +128,12 @@ public class FormKasirUtama extends javax.swing.JFrame {
         return true;
     }
 
-    // 5. Hitung Subtotal Item
+    //Hitung Subtotal Item
     private double hitungSubtotalItem(double hargaJual, int jumlahBeli) {
         return hargaJual * jumlahBeli;
     }
 
-    // 6. Tambah Item ke Keranjang
+    //Tambah Item ke Keranjang
     private void tambahItemKeKeranjang() {
         if (!validasiInputTransaksi()) return;
 
@@ -158,12 +145,12 @@ public class FormKasirUtama extends javax.swing.JFrame {
 
         keranjang.add(new ItemKeranjang(kodeTerpilih, nama, hargaModal, hargaJual, jumlah, subtotal));
 
-        // Update tampilan areaKeranjang
+        //Update tampilan areaKeranjang
         areaKeranjang.append("- " + nama + " x " + jumlah + " = Rp" + String.format("%,.0f", subtotal) + "\n");
         txtJumlahBeli.setText("");
     }
 
-    // 7. Tambah Stok Barang
+    //Tambah Stok Barang
     private void tambahStokBarang() {
         if (!validasiInputStok()) return;
 
@@ -182,16 +169,7 @@ public class FormKasirUtama extends javax.swing.JFrame {
         filterTabelBarang(txtCariBarang.getText());
     }
 
-    // 8. Hitung Diskon 5% jika >= Rp100.000
-    private double hitungDiskon(double totalBelanja) {
-        if (totalBelanja >= 100000) {
-            return totalBelanja * 0.05;
-        } else {
-            return 0;
-        }
-    }
-
-    // Helper status stok (Percabangan)
+    //Helper status stok (Percabangan)
     private String cekStatusStok(int sisaStok) {
         if (sisaStok <= 0) {
             return "Stok Habis";
@@ -202,10 +180,11 @@ public class FormKasirUtama extends javax.swing.JFrame {
         }
     }
 
-    // 9. Proses Keranjang, Update Stok & Hitung Keuntungan
+    //Proses Keranjang, Update Stok & Hitung Keuntungan
     private void prosesKeranjangDanStok() {
         if (keranjang.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Keranjang masih kosong! Tambahkan item terlebih dahulu.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this,"Keranjang masih kosong! Tambahkan item terlebih dahulu.",
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -234,18 +213,16 @@ public class FormKasirUtama extends javax.swing.JFrame {
             }
         }
 
-        double diskon = hitungDiskon(totalKotor);
-        double totalBayar = totalKotor - diskon;
-        double keuntunganBersih = totalKeuntunganKotor - diskon;
+        double totalBayar = totalKotor;
+        double keuntunganBersih = totalKeuntunganKotor;
         simpanDataBarangKeFile(); // <-- Simpan perubahan stok terbaru
-        simpanRiwayatTransaksi(totalKotor, diskon, totalBayar, keuntunganBersih); // <-- Catat transaksi
+        simpanRiwayatTransaksi(totalKotor, totalBayar, keuntunganBersih); // <-- Catat transaksi
 
         // Simpan hasil ke variabel untuk ditampilkan
         ringkasanTerakhir = "=== STRUK & RINGKASAN TRANSAKSI BAROKAH ZAYA ===\n"
                 + "Rincian Belanja:\n" + detailItem.toString()
                 + "--------------------------------------------------\n"
                 + String.format("Total Kotor      : Rp%,.0f\n", totalKotor)
-                + String.format("Diskon (5%%)      : Rp%,.0f\n", diskon)
                 + String.format("Total Bayar      : Rp%,.0f\n", totalBayar)
                 + String.format("Estimasi Untung  : Rp%,.0f\n", keuntunganBersih)
                 + "--------------------------------------------------\n"
@@ -336,12 +313,12 @@ public class FormKasirUtama extends javax.swing.JFrame {
     }
 
     // C. Mencatat riwayat transaksi & keuntungan ke file CSV (Append / Tambah baris baru)
-    private void simpanRiwayatTransaksi(double totalKotor, double diskon, double totalBayar, double untungBersih) {
+    private void simpanRiwayatTransaksi(double totalKotor, double totalBayar, double untungBersih) {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         String waktu = LocalDateTime.now().format(dtf);
         
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_TRANSAKSI, true))) {
-            String baris = waktu + ";" + totalKotor + ";" + diskon + ";" + totalBayar + ";" + untungBersih;
+            String baris = waktu + ";" + totalKotor + ";" + totalBayar + ";" + untungBersih;
             writer.write(baris);
             writer.newLine();
         } catch (IOException e) {
@@ -385,6 +362,8 @@ public class FormKasirUtama extends javax.swing.JFrame {
         btnProses = new javax.swing.JButton();
         btnTampilkanHasil = new javax.swing.JButton();
         btnReset = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -459,6 +438,7 @@ public class FormKasirUtama extends javax.swing.JFrame {
         btnTambahItem.setText("Tambah Keranjang");
         btnTambahItem.addActionListener(this::btnTambahItemActionPerformed);
 
+        areaKeranjang.setEditable(false);
         areaKeranjang.setColumns(20);
         areaKeranjang.setRows(5);
         jScrollPane2.setViewportView(areaKeranjang);
@@ -471,11 +451,17 @@ public class FormKasirUtama extends javax.swing.JFrame {
         btnProses.setText("Hitung");
         btnProses.addActionListener(this::btnProsesActionPerformed);
 
-        btnTampilkanHasil.setText("Hasil");
+        btnTampilkanHasil.setText("Tampilkan\nHasil");
         btnTampilkanHasil.addActionListener(this::btnTampilkanHasilActionPerformed);
 
         btnReset.setText("Reset");
         btnReset.addActionListener(this::btnResetActionPerformed);
+
+        jLabel8.setFont(new java.awt.Font("Arial Black", 0, 14)); // NOI18N
+        jLabel8.setText("Struk Pembelian:");
+
+        jLabel9.setFont(new java.awt.Font("Arial Black", 0, 14)); // NOI18N
+        jLabel9.setText("Keranjang Pembelian:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -487,58 +473,62 @@ public class FormKasirUtama extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCariBarang, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtCariBarang, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 393, Short.MAX_VALUE)
-                            .addComponent(jScrollPane3))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 393, Short.MAX_VALUE)
+                                .addComponent(jScrollPane3))
+                            .addComponent(jLabel8))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                        .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(btnTampilkanHasil, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(jLabel7)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtTambahStok))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel6)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtJumlahBeli))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                        .addComponent(jLabel2)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtNamaBarang, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(txtJumlahBeli, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
                                         .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addComponent(btnTambahStok)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addComponent(btnTambahItem))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                        .addComponent(jLabel7)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtTambahStok))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                    .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel3)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(txtHargaJual, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                    .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel4)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtHargaModal))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtHargaModal, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
                                         .addComponent(jLabel5)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(txtStokBarang, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 358, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(125, 125, 125)
-                                .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(18, 18, 18)
+                                            .addComponent(btnTampilkanHasil, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(40, 40, 40)
+                                            .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 358, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel2)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtNamaBarang, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabel9))
+                                .addGap(0, 0, Short.MAX_VALUE))))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(122, Short.MAX_VALUE)
                 .addComponent(Title)
-                .addGap(186, 186, 186))
+                .addGap(119, 119, 119))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -549,8 +539,13 @@ public class FormKasirUtama extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(txtCariBarang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(15, 15, 15)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel8)
+                        .addGap(2, 2, 2))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
@@ -580,19 +575,19 @@ public class FormKasirUtama extends javax.swing.JFrame {
                             .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnTambahStok, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnTambahItem, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel9)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnTampilkanHasil, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(btnProses, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnTampilkanHasil, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         pack();
@@ -679,6 +674,8 @@ public class FormKasirUtama extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
