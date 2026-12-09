@@ -16,7 +16,7 @@ public class ItemKeranjang {
         this.jumlahBeli = jumlahBeli;
         this.subtotal = subtotal;
     }
-
+ 
 
     public String getKodeBarang() { return kodeBarang; }
     public String getNamaBarang() { return namaBarang; }
